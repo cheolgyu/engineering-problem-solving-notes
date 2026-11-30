@@ -2,7 +2,13 @@
 
 [개인 개발 프로젝트 목록](../README.md) · [통합 실행 저장소](https://github.com/cheolgyu/order)
 
-**2019.04–12에 작성한 개인 개발 예제**입니다. 고객이 상품·옵션을 골라 주문하고 점주가 새 주문을 확인·수락·수령 처리하는 흐름을 Vue/Nuxt 웹, Rust API, PostgreSQL과 WebSocket으로 연결했습니다. 상용 결제·정산·재고 서비스의 운영 실적을 의미하지 않습니다.
+고객의 상품·옵션 선택부터 점주의 주문 확인·처리까지 연결한 **2019년 개인 개발 예제**입니다.
+
+**Vue 2 · Nuxt 2 · Rust/Actix · PostgreSQL · WebSocket**
+
+- **고객 화면:** 옵션 선택과 장바구니의 수량·금액을 연결했습니다. [Vuex 구현](https://github.com/cheolgyu/order-frontend-user/blob/4bac86c37a1b81368c05009c96c42ef44af4a92d/store/product.js#L42-L105)
+- **주문·알림:** 주문 저장 뒤 매장에 알리고 점주 화면이 다시 조회하도록 구성했습니다. [저장 후 알림](https://github.com/cheolgyu/order-backend-rust/blob/174845985cef8448b4d30aead71baee1cb248ecf/src/api/v1/user/order/router.rs#L32-L76)
+- **실행·배포 설정:** 개발용 Compose 6개 서비스와 CodeBuild 4개 경로를 나눴습니다. 아래 그림에서 구성을 볼 수 있습니다.
 
 ## 1. 전체 구성과 주문 데이터 흐름
 
@@ -21,6 +27,10 @@ flowchart LR
 
 ## 2. 저장소별 역할
 
+<details>
+<summary>고객·점주 웹, API, WebSocket, 실행 구성과 모바일 실험 · 저장소 6개</summary>
+
+
 | 저장소 | 맡은 부분 | 확인한 구현 기술 |
 | --- | --- | --- |
 | [order](https://github.com/cheolgyu/order) | 여러 저장소를 함께 실행하는 구성 | Docker Compose, 별도 Nginx HTTPS 구성 |
@@ -32,7 +42,13 @@ flowchart LR
 
 기본 브랜치 커밋 기준으로 점주 웹은 2019.04부터, Rust API는 2019.05부터, 고객 웹은 2019.07부터 구현 기록이 있습니다. RN 구현은 2019.10–11이며 2020년 의존성 자동 갱신을 새 기능 개발 기간으로 세지 않았습니다. 당시 라이브러리 버전을 기준으로 보존된 코드입니다.
 
+</details>
+
 ## 3. 무엇을 구현했는지 코드로 보기
+
+<details>
+<summary>상품·장바구니·주문·매장 알림·상태 처리·주기 작업의 코드 근거</summary>
+
 
 | 구현 | 설계와 연결 | 고정 커밋 코드 |
 | --- | --- | --- |
@@ -44,6 +60,8 @@ flowchart LR
 | 주기 작업 | Actix Batch actor가 3초 주기로 미응답 주문 취소·수령 알림 후보 처리를 호출 | [두 작업 등록](https://github.com/cheolgyu/order-backend-rust/blob/174845985cef8448b4d30aead71baee1cb248ecf/src/batch/mod.rs#L20-L65) · [DB executor와 Batch 시작](https://github.com/cheolgyu/order-backend-rust/blob/174845985cef8448b4d30aead71baee1cb248ecf/src/main.rs#L84-L99) |
 
 WebSocket 서버는 Actix chat 예제를 바탕으로 매장 알림에 맞게 확장한 코드입니다. 프레임워크와 actor 기반을 처음부터 독자 구현했다고 설명하지 않습니다.
+
+</details>
 
 ## 4. Docker Compose: 6개 서비스를 한 환경으로 연결
 
