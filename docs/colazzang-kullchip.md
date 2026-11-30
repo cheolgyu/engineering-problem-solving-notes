@@ -1,5 +1,7 @@
 # ColaZZang → KullChip | 가족의 산책 기록에서 센서 분석으로
 
+**[상세 설계·검증 사례집](https://github.com/cheolgyu/kullchip-engineering-case-study) · [Phone/Wear·ACK·ML·과거 서버 구성도와 코드 지도](https://github.com/cheolgyu/kullchip-engineering-case-study/blob/main/docs/08-system-and-build-map.md)**
+
 같은 반려견을 가족이 번갈아 산책시키며 시작했습니다. 앞선 산책의 거리·시간·배변 위치를 알아야 다음 산책을 조절하기 쉬웠습니다. ColaZZang은 휴대폰·워치 기록 앱, KullChip은 센서 자동 기록을 시도한 후속 프로젝트입니다.
 
 **ColaZZang: 워치 입력 → 모바일의 활성 산책·GPS·Room. KullChip 후기: 워치 RAW·spool → 시간축 정렬 → 모바일 Room 저장 → ACK → 원본 정리.** 자동 행동·전조 판정은 최종 제품 기준에 못 미쳐 중단했습니다.
